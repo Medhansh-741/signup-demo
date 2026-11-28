@@ -24,7 +24,10 @@ function init(): Promise<Visitor> {
     const id = visitorId();
     ready = flagsmith
       .init({
-        environmentID: process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID!,
+        // Public client-side key; falls back to this project's key so it works
+        // wherever the site runs without needing a NEXT_PUBLIC_ env var.
+        environmentID:
+          process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID || "9vYGwPin8QkJ4osy8JrMbm",
         identity: id,
         enableEvents: true,
       })
