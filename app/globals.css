@@ -36,3 +36,36 @@ button {
   cursor: pointer;
 }
 .done { text-align: center; }
+.alt { margin: 18px 0 0; text-align: center; font-size: 14px; color: #71717a; }
+a { color: #18181b; }
+main.wide { width: min(960px, 92vw); }
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+section.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 20px;
+}
+section.plan h2 { margin: 0; font-size: 18px; }
+section.plan .price { margin: 0; font-size: 28px; font-weight: 600; }
+section.plan .price span { font-size: 14px; font-weight: 400; color: #71717a; }
+section.plan .yearly { margin: 0; font-size: 14px; color: #18181b; }
+section.plan .yearly span { color: #15803d; }
+section.plan .blurb { margin: 0 0 8px; font-size: 14px; color: #71717a; }
+a.buy {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #18181b;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+}
+.back { margin: 20px 0 0; text-align: center; font-size: 14px; }
