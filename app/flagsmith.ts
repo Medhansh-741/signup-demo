@@ -24,7 +24,8 @@ function init(): Promise<Visitor> {
     const id = visitorId();
     ready = flagsmith
       .init({
-        environmentID: process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID!,
+        environmentID:
+          process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID || "9vYGwPin8QkJ4osy8JrMbm",
         identity: id,
         enableEvents: true,
       })
