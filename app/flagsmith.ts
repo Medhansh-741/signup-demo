@@ -17,6 +17,10 @@ function visitorId(): string {
   return id;
 }
 
+// Public client-side key: safe to ship in the browser bundle.
+const ENVIRONMENT_ID =
+  process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID || "9vYGwPin8QkJ4osy8JrMbm";
+
 let ready: Promise<Visitor> | null = null;
 
 function init(): Promise<Visitor> {
@@ -24,7 +28,7 @@ function init(): Promise<Visitor> {
     const id = visitorId();
     ready = flagsmith
       .init({
-        environmentID: process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID!,
+        environmentID: ENVIRONMENT_ID,
         identity: id,
         enableEvents: true,
       })
