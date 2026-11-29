@@ -46,12 +46,3 @@ export function useVisitor(): Visitor | null {
   }, []);
   return visitor;
 }
-
-/**
- * Preview override: ?variant=<key> in the address shows that version straight
- * away, without waiting for Flagsmith.
- */
-export function previewVariant(): string | null {
-  if (typeof window === "undefined") return null;
-  return new URLSearchParams(window.location.search).get("variant");
-}
