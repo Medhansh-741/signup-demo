@@ -10,7 +10,7 @@ const plans = [
   { name: "Business", price: 79, blurb: "For growing companies that need more." },
 ];
 
-const FLAG = "signup_demo__yearly_pricing";
+const FLAG = "signup_demo__yearly_price_v2";
 
 export default function Pricing() {
   const visitor = useVisitor();
