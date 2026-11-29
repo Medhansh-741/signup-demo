@@ -1,10 +1,16 @@
 import SignupForm from "./signup-form";
+import Subheadline from "./subheadline";
 
-export default function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ variant?: string }>;
+}) {
+  const params = await searchParams;
   return (
     <main>
       <h1>Create your account</h1>
-      <p className="sub">Start your free trial of Acme.</p>
+      <Subheadline preview={params.variant === "try_for_free"} />
       <SignupForm />
     </main>
   );
