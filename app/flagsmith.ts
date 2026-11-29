@@ -5,6 +5,11 @@ import { useEffect, useState } from "react";
 
 type Visitor = { id: string; flagsmith: typeof flagsmith };
 
+// Public client-side environment key (safe to expose in the browser). Falls back
+// to the project's environment so local previews work without a .env file.
+const ENVIRONMENT_ID =
+  process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID || "9vYGwPin8QkJ4osy8JrMbm";
+
 // Experiments join exposures and conversions per identity, so every visitor
 // gets a stable anonymous id kept in localStorage.
 function visitorId(): string {
@@ -24,7 +29,7 @@ function init(): Promise<Visitor> {
     const id = visitorId();
     ready = flagsmith
       .init({
-        environmentID: process.env.NEXT_PUBLIC_FLAGSMITH_ENVIRONMENT_ID!,
+        environmentID: ENVIRONMENT_ID,
         identity: id,
         enableEvents: true,
       })
@@ -40,4 +45,13 @@ export function useVisitor(): Visitor | null {
     init().then(setVisitor).catch((err) => console.error("flagsmith init failed", err));
   }, []);
   return visitor;
+}
+
+/**
+ * Preview override: ?variant=<key> in the address shows that version straight
+ * away, without waiting for Flagsmith.
+ */
+export function previewVariant(): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get("variant");
 }
