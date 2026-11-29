@@ -33,7 +33,7 @@ export default function SignupForm() {
           <option>51+</option>
         </select>
       </label>
-      <button type="submit">Create account</button>
+      <button type="submit">Get started free</button>
     </form>
   );
 }
