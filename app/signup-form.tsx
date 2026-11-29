@@ -22,7 +22,7 @@ export default function SignupForm() {
       <label>Full name<input name="name" required /></label>
       <label>Work email<input name="email" type="email" required /></label>
       <label>Password<input name="password" type="password" required /></label>
-      <button type="submit">Get started free</button>
+      <button type="submit">Try it free</button>
     </form>
   );
 }
