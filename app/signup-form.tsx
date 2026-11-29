@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useVisitor } from "./flagsmith";
+import { useVariant, useVisitor } from "./flagsmith";
 
 export default function SignupForm() {
   const visitor = useVisitor();
+  const variant = useVariant("signup_demo__bold_signup_button");
   const [done, setDone] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
@@ -33,7 +34,9 @@ export default function SignupForm() {
           <option>51+</option>
         </select>
       </label>
-      <button type="submit">Create account</button>
+      <button type="submit" className={variant === "bold" ? "bold-cta" : undefined}>
+        Create account
+      </button>
     </form>
   );
 }

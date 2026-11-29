@@ -35,4 +35,18 @@ button {
   color: #fff;
   cursor: pointer;
 }
+/* Experiment: a bolder, brighter signup button. */
+button.bold-cta {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #4f46e5;
+  box-shadow: 0 4px 14px rgb(79 70 229 / 0.4);
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+button.bold-cta:hover { background: #4338ca; }
+button.bold-cta:active { transform: translateY(1px); }
+button.bold-cta:focus-visible { outline: 3px solid #c7d2fe; outline-offset: 2px; }
 .done { text-align: center; }

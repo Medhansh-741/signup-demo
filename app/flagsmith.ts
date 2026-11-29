@@ -41,3 +41,18 @@ export function useVisitor(): Visitor | null {
   }, []);
   return visitor;
 }
+
+/**
+ * Variant of an experiment flag for this visitor (e.g. "bold"), or null when
+ * they're on the current version. ?variant=... overrides it so previews work.
+ */
+export function useVariant(flagName: string): string | null {
+  const visitor = useVisitor();
+  const [override, setOverride] = useState<string | null>(null);
+  useEffect(() => {
+    setOverride(new URLSearchParams(window.location.search).get("variant"));
+  }, []);
+  if (override) return override;
+  if (!visitor) return null;
+  return visitor.flagsmith.getExperimentFlag(flagName)?.variant ?? null;
+}
